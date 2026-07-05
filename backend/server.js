@@ -4,6 +4,9 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const attractionRoutes = require("./routes/attractionRoutes");
+const eventRoutes = require("./routes/eventRoutes");
+const recommendationRoutes = require("./routes/recommendationRoutes");
 
 const app = express();
 
@@ -13,7 +16,11 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 
+// Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/attractions", attractionRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/recommendations", recommendationRoutes);
 
 // Test Route
 app.get("/", (req, res) => {
