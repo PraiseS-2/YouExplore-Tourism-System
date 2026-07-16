@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#2D6A4F"/>
+<stop offset="100%" stop-color="#1B4332"/>
+</linearGradient>
+</defs>
+
+<path d="M32 4C20 4 10 14 10 26C10 42 32 60 32 60C32 60 54 42 54 26C54 14 44 4 32 4Z"
+fill="url(#g)"/>
+
+<circle cx="32" cy="26" r="10" fill="white"/>
+
+<polygon
+points="32,17 36,26 32,35 28,26"
+fill="#D4A017"/>
+
+<polygon
+points="23,26 32,22 41,26 32,30"
+fill="#1B4332"/>
+
+</svg>

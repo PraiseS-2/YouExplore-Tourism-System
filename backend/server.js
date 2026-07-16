@@ -7,6 +7,8 @@ const authRoutes = require("./routes/authRoutes");
 const attractionRoutes = require("./routes/attractionRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
+const savedDestinationRoutes = require("./routes/savedDestinationRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
 
@@ -20,7 +22,9 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/attractions", attractionRoutes);
 app.use("/api/events", eventRoutes);
-app.use("/api/recommendations", recommendationRoutes);
+app.use("/api/recommendation", recommendationRoutes);
+app.use("/api/saved-destinations", savedDestinationRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

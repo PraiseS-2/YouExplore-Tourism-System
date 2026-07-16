@@ -10,8 +10,10 @@ const {
   deleteEvent,
 } = require("../controllers/eventController");
 
+const { protect, admin } = require("../middleware/authMiddleware");
+
 // Create Event
-router.post("/", createEvent);
+router.post("/", protect, admin, createEvent);
 
 // Get All Events
 router.get("/", getEvents);
@@ -20,9 +22,9 @@ router.get("/", getEvents);
 router.get("/:id", getEventById);
 
 // Update Event
-router.put("/:id", updateEvent);
+router.put("/:id", protect, admin, updateEvent);
 
 // Delete Event
-router.delete("/:id", deleteEvent);
+router.delete("/:id", protect, admin, deleteEvent);
 
 module.exports = router;

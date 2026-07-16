@@ -1,4 +1,7 @@
 const Event = require("../models/Event");
+const Attraction = require("../models/Attraction");
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ==============================
 // Create Event
@@ -25,7 +28,21 @@ const createEvent = async (req, res) => {
 // ==============================
 const getEvents = async (req, res) => {
   try {
-    const events = await Event.find().populate("attraction");
+    const { city, category } = req.query;
+
+    const filter = {};
+
+    if (category) filter.category = new RegExp(`^${escapeRegex(category)}$`, "i");
+
+    if (city) {
+      const attractionsInCity = await Attraction.find({
+        city: new RegExp(`^${escapeRegex(city)}$`, "i"),
+      }).select("_id");
+
+      filter.attraction = { $in: attractionsInCity.map((a) => a._id) };
+    }
+
+    const events = await Event.find(filter).populate("attraction");
 
     res.status(200).json({
       success: true,

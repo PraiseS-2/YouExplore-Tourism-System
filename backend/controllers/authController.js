@@ -37,13 +37,14 @@ const registerUser = async (req, res) => {
     res.status(201).json({
       success: true,
       message: "Registration successful.",
-      token: generateToken(user._id),
+      token: generateToken(user._id, user.role),
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
         preferred_city: user.preferred_city,
         preferred_category: user.preferred_category,
+        role: user.role,
       },
     });
   } catch (error) {
@@ -93,13 +94,14 @@ const loginUser = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "Login successful.",
-      token: generateToken(user._id),
+      token: generateToken(user._id, user.role),
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
         preferred_city: user.preferred_city,
         preferred_category: user.preferred_category,
+        role: user.role,
       },
     });
 
@@ -113,7 +115,42 @@ const loginUser = async (req, res) => {
   }
 };
 
+// Get Logged-in User
+const getProfile = async (req, res) => {
+  try {
+    res.status(200).json({
+      success: true,
+      user: req.user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get All Users
+const getUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("-password");
+
+    res.status(200).json({
+      success: true,
+      count: users.length,
+      users,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
+  getProfile,
+  getUsers,
 };

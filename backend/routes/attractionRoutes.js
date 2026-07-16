@@ -10,8 +10,10 @@ const {
   deleteAttraction,
 } = require("../controllers/attractionController");
 
+const { protect, admin } = require("../middleware/authMiddleware");
+
 // Create Attraction
-router.post("/", createAttraction);
+router.post("/", protect, admin, createAttraction);
 
 // Get All Attractions
 router.get("/", getAttractions);
@@ -20,9 +22,9 @@ router.get("/", getAttractions);
 router.get("/:id", getAttractionById);
 
 // Update Attraction
-router.put("/:id", updateAttraction);
+router.put("/:id", protect, admin, updateAttraction);
 
 // Delete Attraction
-router.delete("/:id", deleteAttraction);
+router.delete("/:id", protect, admin, deleteAttraction);
 
 module.exports = router;

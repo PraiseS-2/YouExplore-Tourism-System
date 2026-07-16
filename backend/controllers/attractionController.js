@@ -1,5 +1,7 @@
 const Attraction = require("../models/Attraction");
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 // ==============================
 // Add New Attraction
 // ==============================
@@ -55,7 +57,14 @@ const createAttraction = async (req, res) => {
 // ==============================
 const getAttractions = async (req, res) => {
   try {
-    const attractions = await Attraction.find();
+    const { city, category } = req.query;
+
+    const filter = {};
+
+    if (city) filter.city = new RegExp(`^${escapeRegex(city)}$`, "i");
+    if (category) filter.category = new RegExp(`^${escapeRegex(category)}$`, "i");
+
+    const attractions = await Attraction.find(filter);
 
     res.status(200).json({
       success: true,
@@ -75,6 +84,8 @@ const getAttractions = async (req, res) => {
 // ==============================
 // Get Single Attraction
 // ==============================
+const Event = require("../models/Event");
+
 const getAttractionById = async (req, res) => {
   try {
     const attraction = await Attraction.findById(req.params.id);
@@ -86,9 +97,14 @@ const getAttractionById = async (req, res) => {
       });
     }
 
+    const events = await Event.find({
+      attraction: attraction._id,
+    });
+
     res.status(200).json({
       success: true,
       attraction,
+      events,
     });
   } catch (error) {
     console.error(error);

@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* youexplore theme */
+  --background: #f8fafc;
+  --foreground: #14281f;
+
+  --card: #ffffff;
+  --card-foreground: #14281f;
+
+  --primary: #1b4332;
+  --primary-foreground: #f8fafc;
+
+  --secondary: #2d6a4f;
+  --secondary-foreground: #f8fafc;
+
+  --muted: #eef2f0;
+  --muted-foreground: #5c6b64;
+
+  --accent: #d4a017;
+  --accent-foreground: #1b2a13;
+  /* Same gold hue, darkened for use as small text on light surfaces —
+     brand accent (#d4a017) is only 2.38:1 on white, failing WCAG AA (4.5:1).
+     This shade holds 5.37:1 while still reading as "gold". */
+  --accent-text: #8a640a;
+
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8e5;
+  --ring: #2d6a4f;
+
+  /* Categorical chart series — validated order (dataviz skill):
+     green -> blue -> gold clears CVD/contrast checks in that order only. */
+  --chart-recommendations: #16a34a;
+  --chart-reviews: #2563eb;
+  --chart-saved: #d4a017;
+  --chart-recommendations-tint: rgba(22, 163, 74, 0.1);
+  --chart-reviews-tint: rgba(37, 99, 235, 0.1);
+  --chart-saved-tint: rgba(212, 160, 23, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===========================
+   Shared Utility Classes
+=========================== */
+
+.page-container {
+  @apply mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8;
+}
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full bg-muted px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-secondary;
+}
+
+.section-title {
+  @apply font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-foreground md:text-5xl;
+}
+
+.section-subtitle {
+  @apply mt-3 text-lg leading-8 text-muted-foreground;
+}
+
+/* Used on both clickable cards (Link) and plain info containers (e.g.
+   Dashboard stat tiles) — the focus-visible rule below is a no-op on the
+   latter, since only actually-focusable elements ever match :focus-visible. */
+.card-surface {
+  @apply rounded-3xl border border-border bg-card shadow-[0_1px_2px_rgba(20,40,31,0.06)] outline-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(20,40,31,0.18)] focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Consistent keyboard-focus indicator for elements on light surfaces (white
+   cards, the glassy navbar). Apply to any custom interactive link/button
+   that doesn't already use one of the shared classes below. */
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Same, but for elements sitting directly on a dark surface (Hero, Footer,
+   the primary-colored CTA band) — a light ring-offset there would render as
+   a mismatched bright box, so this variant skips the offset entirely; the
+   gold ring alone already reads clearly against a dark background. */
+.focus-ring-inverted {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-semibold tracking-wide text-primary-foreground shadow-sm outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-secondary hover:shadow-lg active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-accent;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border-2 border-primary bg-transparent px-6 py-3.5 text-sm font-semibold tracking-wide text-primary outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-lg active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-accent;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold tracking-wide text-accent-foreground shadow-sm outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-lg active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-primary;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-border bg-card px-4 py-3 text-foreground outline-none transition-colors focus:border-secondary focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-slow-zoom {
+    animation: none;
+  }
+}
