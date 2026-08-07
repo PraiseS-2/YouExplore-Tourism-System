@@ -1,31 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Sparkles, MapPin, Compass, Search, Loader2 } from "lucide-react";
 
 import api from "@/lib/api";
 import RecommendationResultCard from "@/components/RecommendationResultCard";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
-
-const CITIES = [
-  "Lagos",
-  "Abuja",
-  "Calabar",
-  "Port Harcourt",
-  "Kano",
-  "Jos",
-  "Kaduna",
-  "Enugu",
-  "Ibadan",
-  "Benin City",
-  "Abeokuta",
-  "Osogbo",
-  "Akure",
-  "Ilorin",
-];
-
-const CATEGORIES = ["Nature", "Culture", "History", "Adventure", "Wildlife", "Beach", "Arts", "Entertainment"];
 
 export default function RecommendationPage() {
   const [city, setCity] = useState("");
@@ -35,6 +16,30 @@ export default function RecommendationPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
+
+  // City/category options are derived from real attraction data (rather than
+  // a hardcoded list) so every option in these dropdowns is guaranteed to
+  // actually match something — a stale hardcoded list previously offered
+  // cities/categories with zero attractions, which always returned empty.
+  const [allAttractions, setAllAttractions] = useState([]);
+
+  useEffect(() => {
+    api
+      .get("/attractions")
+      .then((res) => setAllAttractions(res.data.attractions || []))
+      .catch(() => {
+        // Non-fatal — the dropdowns just stay empty until the user retries.
+      });
+  }, []);
+
+  const CITIES = useMemo(
+    () => [...new Set(allAttractions.map((a) => a.city))].sort(),
+    [allAttractions],
+  );
+  const CATEGORIES = useMemo(
+    () => [...new Set(allAttractions.map((a) => a.category))].sort(),
+    [allAttractions],
+  );
 
   const getRecommendations = async (e) => {
     e.preventDefault();

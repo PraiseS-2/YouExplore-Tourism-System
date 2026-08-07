@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Trees,
   Landmark,
@@ -16,6 +17,7 @@ import {
   Compass,
   Star,
   ArrowRight,
+  Leaf,
 } from "lucide-react";
 
 import api from "@/lib/api";
@@ -56,11 +58,14 @@ const trustPoints = [
   },
 ];
 
+const FEATURED_PAGE_SIZE = 3;
+
 export default function Home() {
   const [attractions, setAttractions] = useState([]);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [featuredPage, setFeaturedPage] = useState(0);
 
   const loadData = async () => {
     setLoading(true);
@@ -87,6 +92,52 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* Welcome */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_20px_50px_-15px_rgba(20,40,31,0.3)]">
+              <Image
+                src="/images/attractions/lekki-conservation-centre.jpg"
+                alt="Lekki Conservation Centre canopy walkway"
+                fill
+                sizes="(min-width: 1024px) 33vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <span className="absolute -bottom-5 -right-5 flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background">
+              <Leaf size={26} />
+            </span>
+          </div>
+
+          <div>
+            <span className="section-eyebrow">
+              <Leaf size={13} className="text-accent" /> Welcome to YouExplore
+            </span>
+            <h2 className="mt-5 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Nigeria&apos;s tourism, made easy to explore
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              YouExplore brings together verified attractions, festivals and
+              events from across Nigeria in one place. Search by city or
+              category, get rule-based recommendations tailored to your
+              interests, and save the destinations you want to visit next.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link href="/attractions" className="btn-primary">
+                Start Exploring <ArrowRight size={16} className="ml-2" />
+              </Link>
+              <Link
+                href="/recommendation"
+                className="focus-ring rounded text-sm font-semibold text-secondary transition-colors hover:text-primary"
+              >
+                Get a personalized match
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Trust strip */}
       <section className="border-b border-border bg-card">
@@ -168,18 +219,46 @@ export default function Home() {
             <p className="text-muted-foreground">No attractions available yet.</p>
           ) : (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {attractions.slice(0, 6).map((attraction, index) => (
-                <div
-                  key={attraction._id}
-                  className="animate-rise-in"
-                  style={{ animationDelay: `${index * 90}ms` }}
-                >
-                  <FeaturedAttractionCard attraction={attraction} rank={index + 1} />
-                </div>
-              ))}
+              {attractions
+                .slice(0, 6)
+                .slice(
+                  featuredPage * FEATURED_PAGE_SIZE,
+                  featuredPage * FEATURED_PAGE_SIZE + FEATURED_PAGE_SIZE,
+                )
+                .map((attraction, index) => (
+                  <div
+                    key={attraction._id}
+                    className="animate-rise-in"
+                    style={{ animationDelay: `${index * 90}ms` }}
+                  >
+                    <FeaturedAttractionCard
+                      attraction={attraction}
+                      rank={featuredPage * FEATURED_PAGE_SIZE + index + 1}
+                    />
+                  </div>
+                ))}
             </div>
           )}
         </div>
+
+        {!loading && !error && attractions.slice(0, 6).length > FEATURED_PAGE_SIZE && (
+          <div className="mt-10 flex items-center justify-center gap-2.5">
+            {Array.from({
+              length: Math.ceil(attractions.slice(0, 6).length / FEATURED_PAGE_SIZE),
+            }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setFeaturedPage(i)}
+                aria-label={`Show attractions page ${i + 1}`}
+                aria-current={featuredPage === i}
+                className={`focus-ring h-2.5 rounded-full transition-all duration-300 ${
+                  featuredPage === i ? "w-7 bg-primary" : "w-2.5 bg-border hover:bg-secondary/50"
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
         <Link
           href="/attractions"

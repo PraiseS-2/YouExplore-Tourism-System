@@ -12,7 +12,9 @@ const exploreLinks = [
   { href: "/recommendation", label: "Recommendations", icon: Compass },
 ];
 
-const popularCities = ["Lagos", "Abuja", "Calabar", "Port Harcourt", "Kano", "Ibadan"];
+// Must match real attraction city values exactly — these link straight to a
+// pre-filtered attractions list, so a name with zero matches is a dead end.
+const popularCities = ["Lagos", "Abuja", "Calabar", "Port Harcourt", "Kano", "Jos"];
 
 export default function Footer() {
   const { isAuthenticated, logout } = useAuth();
